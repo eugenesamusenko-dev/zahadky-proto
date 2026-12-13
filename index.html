@@ -903,6 +903,8 @@ function hub(){
   const STG=i=>[HUBA.ic1,HUBA.ic2,HUBA.ic4];
   let crk={};try{crk=JSON.parse(localStorage.getItem('klepka-crk')||'{}')}catch(_){}
   const intro=cold>0&&!(crk.d===TODAY&&crk.n===cold);
+  const kf=RING?(intro?cold-1:(anim>=0&&!warm?anim:-1)):-1;
+  const KEYSVG='<svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" style=\"vertical-align:-2px;margin-right:4px\"><circle cx=\"7.5\" cy=\"12\" r=\"4.6\" fill=\"none\" stroke=\"#f2b84a\" stroke-width=\"3\"/><path d=\"M12 12h10M18 12v4.5M22 12v3.5\" fill=\"none\" stroke=\"#f2b84a\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>';
   const tiles=stops.map((s,i)=>{const L=LD[i],isCur=i===cur&&i!==cold,frz=i<3&&!s.done&&(i>cur||i===cold),
     cls=[s.done?'done':isCur?'cur':s.locked?'lock':'fut',frz?'frz':'',i===cold?'cold':'',i===cold&&intro?'pre':'',i===thawI?(warm?'thaw warm':'thaw'):'',anim>=0&&i===anim?'justdone':''].join(' ');
     const img=s.id==='bonus'&&s.done?ICN.bonusopen:ICN[s.id];
@@ -914,7 +916,7 @@ function hub(){
     const lay=i===cold?[HUBA.icewall,HUBA.ic1,HUBA.ic2,HUBA.ic4].map((u,m)=>`<img class="ice ist${m===(intro?0:1+lk)?' on':''}" src="${u}" alt="" draggable="false">`).join(''):'';
     const fr=frz||(i===thawI&&i<3)?`<span class="frost"></span>${i===cold?lay:`<img class="ice" src="${iceSrc}" alt="" draggable="false">`}${i===cold?`<span class="imt">${[0,1,2].map(j=>`<i${j<lk?' style="--f:100%"':''}></i>`).join('')}</span>${lk===0?'<span class="iar"></span>':''}`:''}`:'';
     const sp='';
-    return `<button class="ld t${i} ${cls}" data-st="${i===cold?lk:0}" data-open="${s.id}" ${s.locked&&!(i===thawI)?'disabled':''} aria-label="${s.n}${s.done?', пройдено':frz?', ще замерзла':''}" style="left:${(L.x-L.S/2)/U}cqw;top:${L.y/U}cqw;width:${L.S/U}cqw;height:${L.S/U}cqw;--fs:${RING?(i<3?12.8:14):(i<3?16:18)}px">${rim}${ic}${fr}<b>${RING&&i===3&&s.locked?`<svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px;margin-right:4px"><circle cx="7.5" cy="12" r="4.6" fill="none" stroke="#f2b84a" stroke-width="3"/><path d="M12 12h10M18 12v4.5M22 12v3.5" fill="none" stroke="#f2b84a" stroke-width="3" stroke-linecap="round"/></svg>${req}/3`:nm(s)}</b>${sp}</button>`}).join('');
+    return `<button class="ld t${i} ${cls}" data-st="${i===cold?lk:0}" data-open="${s.id}" ${s.locked&&!(i===thawI)?'disabled':''} aria-label="${s.n}${s.done?', пройдено':frz?', ще замерзла':''}" style="left:${(L.x-L.S/2)/U}cqw;top:${L.y/U}cqw;width:${L.S/U}cqw;height:${L.S/U}cqw;--fs:${RING?(i<3?12.8:14):(i<3?16:18)}px">${rim}${ic}${fr}<b>${RING&&i===3&&s.locked?`${KEYSVG}${kf>=0?req-1:req}/3`:nm(s)}</b>${RING&&i<3?`<i class="nbx">${i+1}</i>`:''}${sp}</button>`}).join('');
   const CP=12,CF=16;
   const CNP=H=>`M0 0L0 ${CP}C10 ${CP} 16.5 ${CP+4} 16.5 ${CP+CF}L16.5 ${H-CP-CF}C16.5 ${H-CP-4} 10 ${H-CP} 0 ${H-CP}L0 ${H}L40 ${H}L40 ${H-CP}C30 ${H-CP} 23.5 ${H-CP-4} 23.5 ${H-CP-CF}L23.5 ${CP+CF}C23.5 ${CP+4} 30 ${CP} 40 ${CP}L40 0Z`;
   const CCOL={g:['#27335a','#27335a'],b:['#0c0a3a','#4a1cf2'],d:['#070b16','#27335a']};
@@ -957,6 +959,11 @@ function hub(){
     hero.onpointerdown=e=>{const b=e.target.closest('.ld.cold');if(!b||b.classList.contains('pre')||b.dataset.busy)return;e.preventDefault();tap(b)};
     hero.oncontextmenu=e=>e.preventDefault();
     document.querySelectorAll('#hero .ice.ist').forEach(im=>{im.decode&&im.decode().catch(()=>{})});
+    if(kf>=0&&kf<3)setTimeout(()=>{const lad=document.querySelector('#hero .lad'),a=lad&&lad.querySelector('.ld.t'+kf),c=lad&&lad.querySelector('.ld.t3');if(!a||!c)return;
+      const L=lad.getBoundingClientRect(),ra=a.getBoundingClientRect(),rc=c.getBoundingClientRect(),x0=ra.left+ra.width/2-L.left,y0=ra.top+ra.height/2-L.top,x1=rc.left+rc.width/2-L.left,y1=rc.top+rc.height*.38-L.top,mx=(x0+x1)/2+(x0<L.width/2-10?-46:x0>L.width/2+10?46:60),my=(y0+y1)/2;
+      if(!L.width)return;const k=document.createElement('i');k.className='keyfly';k.innerHTML=KEYSVG;lad.appendChild(k);
+      const an=k.animate([{opacity:0,transform:`translate(${x0}px,${y0}px) scale(.4) rotate(-30deg)`,offset:0},{opacity:1,transform:`translate(${x0}px,${y0-10}px) scale(1.15) rotate(0deg)`,offset:.16},{opacity:1,transform:`translate(${mx}px,${my}px) scale(1.25) rotate(180deg)`,offset:.58},{opacity:1,transform:`translate(${x1}px,${y1}px) scale(.9) rotate(360deg)`,offset:.95},{opacity:0,transform:`translate(${x1}px,${y1}px) scale(.5) rotate(380deg)`,offset:1}],{duration:1000,delay:0,easing:'cubic-bezier(.45,.05,.4,1)',fill:'both'});
+      an.onfinish=()=>{k.remove();const b=c.querySelector('b');if(b)b.innerHTML=KEYSVG+req+'/3';c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse');window.SFX&&SFX.play('c1');buzz&&buzz(14)}},300);
     if(intro)setTimeout(()=>{const el=document.querySelector('#hero .ld.cold.pre');if(el)window.__crack(el)},1250);
     if(cold>=0)setTimeout(()=>hubSay('Розбий лід — тапай!'),intro?1900:900)}
   $('hero').onclick=e=>{if(window.__heatT&&performance.now()-window.__heatT<600)return;const b=e.target.closest('[data-open]');
@@ -2149,6 +2156,11 @@ body:has(#hub:not([hidden])) #layb{display:grid}
 #hub .lad.rng .ld.t0 .iar{left:50%!important;right:auto!important;top:calc(100% + 2px)!important;margin:0 0 0 -26px!important;animation:iard 1s ease-in-out infinite}
 #hub .lad.rng .ld.t0 .iar::before{transform:rotate(-45deg)}
 @keyframes iard{50%{transform:translateY(8px)}}
+</style>
+<style id="ring2">
+.ld .nbx{position:absolute;left:-3px;top:-3px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--ff);color:#cfe0f5;background:rgba(8,18,40,.9);border:1.5px solid rgba(150,190,255,.55);z-index:8;box-shadow:0 2px 5px rgba(0,0,0,.4);pointer-events:none}
+.lad .keyfly{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:9;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,200,80,.9)) drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.lad .keyfly svg{width:100%;height:100%;margin:0!important;vertical-align:top!important}
 </style>
 <script id="sfxjs">
 window.SFXD=window.SFXD||{}; /* name -> base64 mp3 (реальні звуки), інакше синтез */
