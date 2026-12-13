@@ -2145,6 +2145,10 @@ body:has(#hub:not([hidden])) #layb{display:grid}
 #hub .lad.rng .ld.t2 .iar{left:auto;right:calc(100% + 2px);transform:none;animation:iarl 1s ease-in-out infinite}
 #hub .lad.rng .ld.t2 .iar::before{transform:rotate(45deg)}
 @keyframes iarl{50%{transform:translateX(-8px)}}
+#hub .lad:not(.rng) .ld .iar::before{transform:scaleY(-1) rotate(-135deg)}
+#hub .lad.rng .ld.t0 .iar{left:50%!important;right:auto!important;top:calc(100% + 2px)!important;margin:0 0 0 -26px!important;animation:iard 1s ease-in-out infinite}
+#hub .lad.rng .ld.t0 .iar::before{transform:rotate(-45deg)}
+@keyframes iard{50%{transform:translateY(8px)}}
 </style>
 <script id="sfxjs">
 window.SFXD=window.SFXD||{}; /* name -> base64 mp3 (реальні звуки), інакше синтез */
